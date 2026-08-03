@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Акт № {{ act_number }}</title>
+<style>
+@page { size: A4; margin: 15mm 20mm 20mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #000; font-family: "Roboto", "Liberation Sans", Arial, sans-serif; font-size: 12pt; line-height: 1.15; }
+.title { text-align: center; font-weight: 700; font-size: 14pt; line-height: 1.05; margin: 0; }
+.subtitle { text-align: center; font-weight: 700; font-size: 12pt; margin: 2px 0 4px; }
+.location-date { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 28px; }
+.intro { text-align: justify; text-indent: 12mm; margin: 0 0 16px; }
+p { margin: 0 0 12px; }
+.works { width: 100%; border-collapse: collapse; margin: 14px 0 17px; table-layout: fixed; }
+.works th, .works td { border: 1.2px solid #000; padding: 2px 4px; vertical-align: middle; }
+.works th { font-weight: 700; text-align: center; }
+.works .num { width: 5%; text-align: center; }.works .name { width: 77%; }.works .amount { width: 18%; text-align: center; white-space: nowrap; }
+.works .total-label { border: 0; text-align: right; padding-right: 6px; }.works .total { text-align: center; }
+.centered { text-align: left; margin: 0; }.cost { margin: 0; }
+.signatures-title { font-weight: 700; margin: 17px 0 16px; }
+.parties { width: 100%; border-collapse: collapse; table-layout: fixed; }.parties td { width: 50%; vertical-align: top; padding: 0 4px; }
+.party-name { font-weight: 700; margin-bottom: 16px; }.party-details { min-height: 112px; }
+.sign-line { display: flex; align-items: flex-end; white-space: nowrap; height: 60px; }
+.line { position: relative; display: inline-block; width: 128px; border-bottom: 1px solid #000; height: 30px; }
+.signature-window { position: absolute; left: 0; bottom: -1px; width: 122px; height: 65px; overflow: hidden; }
+.signature-window img { position: absolute; width: 110px; height: 110px; max-width: none; left: 6px; top: -24px; object-fit: contain; }
+</style></head><body>
+<div class="title">АКТ № {{ act_number }}</div><div class="subtitle">выполненных работ</div>
+<div class="location-date"><span>г. Котлас</span><span>{{ document_date }}</span></div>
+<p class="intro">Индивидуальный предприниматель Иванов Иван Иванович, именуемый в дальнейшем «Заказчик», с одной стороны, и Семяшкина Виолетта Эдуардовна, именуемый в дальнейшем «Подрядчик», с другой стороны, вместе именуемые «Стороны», составили настоящий акт о нижеследующем:</p>
+<p>1. Подрядчик выполнил, а Заказчик принял следующие работы:</p>
+<table class="works"><thead><tr><th class="num">№</th><th class="name">Наименование работ</th><th class="amount">Сумма, руб.</th></tr></thead>
+<tbody><tr><td class="num">1</td><td>СММ-услуги: ведение групп Заказчика в социальной сети ВКонтакте ({{ service_period }})</td><td class="amount">{{ amount }}</td></tr>
+<tr><td class="total-label" colspan="2">Итого</td><td class="total">{{ amount }}</td></tr></tbody></table>
+<p class="cost">Общая стоимость работ, включая налоги, составила: {{ amount }} ({{ amount_words }}) руб. {{ kopecks }} коп.</p>
+<p class="centered">2. Работы были выполнены в установленные сроки, в полном объеме и надлежащем качестве. Претензий друг к другу стороны не имеют.</p>
+<p class="centered">3. Выполненные Подрядчиком Работы оплачены Заказчиком по 100% предоплате.</p>
+<div class="signatures-title">Подписи сторон</div>
+<table class="parties"><tr><td><div class="party-name">Заказчик</div><div class="party-details">Индивидуальный предприниматель<br>Иванов Иван Иванович</div><div class="sign-line"><span class="line"></span>&nbsp;/ Иванов И.И.</div></td>
+<td><div class="party-name">Подрядчик</div><div class="party-details">Физлицо<br>Семяшкина Виолетта Эдуардовна</div><div class="sign-line"><span class="line"><span class="signature-window"><img src="{{ signature_data_uri }}" alt="Подпись подрядчика"></span></span>&nbsp;/ Семяшкина В.Э.</div></td></tr></table>
+</body></html>
